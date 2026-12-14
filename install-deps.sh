@@ -21,6 +21,10 @@ fetch MunifTanjim/nui.nvim 10fc361835c856ba4233ef5ea135b919bf3dce97
 VSCODE=1.150.0
 SETI=deps/seti
 rm -rf "$SETI"
+if ! command -v swift >/dev/null 2>&1; then
+  echo "seti skipped: Swift not found, so files get text badges (run xcode-select --install, then this again)"
+  exit 0
+fi
 mkdir -p "$SETI"
 for file in seti.woff vs-seti-icon-theme.json; do
   curl -sfL -o "$SETI/$file" "https://raw.githubusercontent.com/microsoft/vscode/$VSCODE/extensions/theme-seti/icons/$file"

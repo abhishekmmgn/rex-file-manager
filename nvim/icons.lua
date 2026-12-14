@@ -260,6 +260,8 @@ end
 function M.setup(opts)
   dir = opts.plugin .. "/deps/seti"
   colors_mode = opts.colors or "seti"
+  -- Writing pictures to the terminal needs Neovim 0.12; the masks need install-deps.sh.
+  if not vim.api.nvim_ui_send or not vim.uv.fs_stat(dir .. "/masks") then return end
   local file = io.open(dir .. "/vs-seti-icon-theme.json", "r")
   if not file then return end
   theme = vim.json.decode(file:read("*a"))

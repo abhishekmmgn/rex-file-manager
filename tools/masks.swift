@@ -9,9 +9,8 @@ let args = CommandLine.arguments
 let size = Int(args[3])!
 let data = try! Data(contentsOf: URL(fileURLWithPath: args[1])) as CFData
 let descriptor = CTFontManagerCreateFontDescriptorFromData(data)!
-// Seti draws its icons at 150% of the text size, filling about this much of a line.
-let em = CGFloat(size) * 1.0
-let font = CTFontCreateWithFontDescriptor(descriptor, em, nil)
+// The font's em box fills the mask, so every icon keeps its size relative to the others.
+let font = CTFontCreateWithFontDescriptor(descriptor, CGFloat(size), nil)
 try? FileManager.default.createDirectory(atPath: args[2], withIntermediateDirectories: true)
 
 for hex in args[4...] {
@@ -30,6 +29,6 @@ for hex in args[4...] {
   var position = CGPoint(x: (CGFloat(size) - bounds.width) / 2 - bounds.minX,
                          y: (CGFloat(size) - bounds.height) / 2 - bounds.minY)
   CTFontDrawGlyphs(font, &glyph, &position, 1, context)
-  // CoreGraphics rows run bottom-up in memory order already matching top-down output.
+  // The buffer's first row is the top of the picture.
   try! Data(pixels).write(to: URL(fileURLWithPath: "\(args[2])/\(hex).a8"))
 }

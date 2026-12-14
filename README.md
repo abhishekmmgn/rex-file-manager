@@ -4,26 +4,68 @@ A file explorer for [Rex](https://www.superlogical.com/rex). The explorer sits
 in its own pane on the left or right, and files open for editing in Neovim in
 the pane next to it.
 
-Needs Neovim (tested with 0.12) and git, on macOS with a local Rex server.
-Remote hosts aren't supported yet.
+## Requirements
+
+- macOS with [Rex](https://www.superlogical.com/rex), using its local server.
+  Remote hosts aren't supported yet.
+- [Neovim](https://neovim.io) 0.12 or later (`brew install neovim`).
+- Xcode's command line tools (`xcode-select --install`), for `git`, `python3`,
+  and `swift`, which draws the file icons. Without Swift everything works,
+  but files get text badges instead of icons.
 
 ## Install
 
-```sh
-./install-deps.sh
-```
+1. Get the code and its dependencies. The script downloads pinned versions of
+   Neo-tree, plenary and nui into `deps/`, plus VS Code's Seti icons:
 
-Add to `~/.config/rex/init.lua`, then run `rex config reload`:
+   ```sh
+   git clone <repository-url> ~/rex-file-manager
+   cd ~/rex-file-manager
+   ./install-deps.sh
+   ```
+
+2. Add the plugin to `~/.config/rex/init.lua`, using the folder you cloned to:
+
+   ```lua
+   dofile(os.getenv("HOME") .. "/rex-file-manager/plugin/init.lua").setup{}
+   ```
+
+3. Load it: `rex config reload`, or restart Rex.
+
+4. Press `shift+cmd+E` in any tab.
+
+## Settings
+
+Everything is optional. These are the defaults:
 
 ```lua
-dofile("/path/to/rex-file-manager/plugin/init.lua").setup{
+dofile(os.getenv("HOME") .. "/rex-file-manager/plugin/init.lua").setup{
   side = "left",        -- or "right"
   width = 0.2,          -- the explorer's share of the tab
   max_width = 34,       -- but never wider than this many columns (false: no limit)
   icons = "seti",       -- or "theme" for the Rex theme's colours, or false
   key = "shift+cmd+e",  -- false for no shortcut
+  nvim = "/opt/homebrew/bin/nvim", -- found in Homebrew's folders if left out
 }
 ```
+
+Run `rex config reload` after changing them, then hide and show the explorer.
+
+## Update
+
+```sh
+cd ~/rex-file-manager
+git pull
+./install-deps.sh
+rex config reload
+```
+
+Then hide and show the explorer in any tab where it's open.
+
+## Uninstall
+
+Remove the `dofile` line from `~/.config/rex/init.lua`, run
+`rex config reload`, and delete the folder.
 
 ## Use
 
@@ -57,6 +99,8 @@ Toggle with `shift+cmd+E`, or "Files: Toggle Explorer" in the command palette.
 | `plugin/panes.lua` | Creating, hiding and focusing panes |
 | `nvim/tree.lua` | The explorer: Neo-tree, its look, and sending files to the editor |
 | `nvim/editor.lua` | What's added to the editor's Neovim |
+| `nvim/icons.lua` | File icons and chevrons, sent to the terminal as pictures |
+| `tools/` | Used by `install-deps.sh` to turn the Seti font into icon pictures |
 
 Rows are drawn by the `components` table in `nvim/tree.lua`; colours come from
 `highlights()` and use Rex's own palette.
@@ -82,6 +126,9 @@ explorer's unsaved list is kept until you quit.
 
 Files get VS Code's Seti icons and folders get chevrons, drawn as pictures
 with the Kitty graphics protocol. `./install-deps.sh` downloads Seti from VS
-Code 1.150.0 and draws each glyph with Swift (Xcode's command line tools).
-`icons = "theme"` redraws them in the Rex theme's colours, and `icons = false`
-goes back to text badges. Seti is MIT licensed: see `deps/seti/LICENSE.md`.
+Code 1.150.0 and draws each glyph with Swift. `icons = "theme"` redraws them
+in the Rex theme's colours, and `icons = false` goes back to text badges.
+Seti is MIT licensed: see `deps/seti/LICENSE.md`.
+
+If you see text badges such as `TS` instead of icons, run `./install-deps.sh`
+again and check that its last line says `seti`, not `seti skipped`.
