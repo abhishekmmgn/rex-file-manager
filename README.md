@@ -20,6 +20,7 @@ dofile("/path/to/rex-file-manager/plugin/init.lua").setup{
   side = "left",        -- or "right"
   width = 0.2,          -- the explorer's share of the tab
   max_width = 34,       -- but never wider than this many columns (false: no limit)
+  icons = "seti",       -- or "theme" for the Rex theme's colours, or false
   key = "shift+cmd+e",  -- false for no shortcut
 }
 ```
@@ -77,6 +78,10 @@ Needs only Neovim. It closes an editor with unsaved edits several times and
 checks that the edits come back, the file on disk is untouched and the
 explorer's unsaved list is kept until you quit.
 
-## Not done yet
+## Icons
 
-File icons. The rows show text badges such as `TS` for now.
+Files get VS Code's Seti icons and folders get chevrons, drawn as pictures
+with the Kitty graphics protocol. `./install-deps.sh` downloads Seti from VS
+Code 1.150.0 and draws each glyph with Swift (Xcode's command line tools).
+`icons = "theme"` redraws them in the Rex theme's colours, and `icons = false`
+goes back to text badges. Seti is MIT licensed: see `deps/seti/LICENSE.md`.
