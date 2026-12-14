@@ -19,7 +19,7 @@ the pane next to it.
    Neo-tree, plenary and nui into `deps/`, plus VS Code's Seti icons:
 
    ```sh
-   git clone <repository-url> ~/rex-file-manager
+   git clone https://github.com/abhishekmmgn/rex-file-manager.git ~/rex-file-manager
    cd ~/rex-file-manager
    ./install-deps.sh
    ```
